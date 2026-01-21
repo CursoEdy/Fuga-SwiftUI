@@ -17,6 +17,8 @@ struct AuthStackView: View {
                     switch route {
                     case .register:
                         RegisterView(coordinator: coordinator)
+                    case .recoverAccout:
+                        RecoverAccountView(coordinator: coordinator)
                     }
                 }
         }

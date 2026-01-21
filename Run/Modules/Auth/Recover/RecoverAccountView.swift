@@ -12,5 +12,11 @@ struct RecoverAccountView: View {
     
     var body: some View {
         Text("Recover view")
+        
+        Button(action: {
+            coordinator.goBack()
+        }) {
+            Text("Voltar")
+        }
     }
 }

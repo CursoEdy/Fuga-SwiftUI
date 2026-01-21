@@ -12,6 +12,7 @@ struct LoginView: View {
     
     var body: some View {
         Text("Login View")
+            .padding(.bottom, 150)
         
         Button(action: {
             coordinator.loginSuccess()
@@ -24,6 +25,13 @@ struct LoginView: View {
             coordinator.navigate(to: .register)
         }) {
             Text("Criar nova conta!")
+        }
+        
+        Button(action: {
+            coordinator.navigate(to: .recoverAccout)
+        }) {
+            Text("Recuperar conta.")
+                .foregroundColor(.gray)
         }
     }
 }
