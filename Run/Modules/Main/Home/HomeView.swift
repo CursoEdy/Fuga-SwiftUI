@@ -17,11 +17,6 @@ struct HomeView: View {
             coordinator.logout()
         }) {
             Text("Sair")
-                .foregroundColor(.red)
         }
     }
-}
-
-#Preview {
-    HomeView(coordinator: MainCoordinator(coordinator: AppCoordinator()))
 }

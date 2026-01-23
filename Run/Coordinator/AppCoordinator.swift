@@ -11,5 +11,5 @@ import SwiftUI
 
 class AppCoordinator: ObservableObject {
     @AppStorage("isLoggedIn") var isLoggedIn = false
-    
+
 }

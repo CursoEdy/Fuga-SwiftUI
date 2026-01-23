@@ -7,6 +7,7 @@
 
 import Foundation
 
-enum MainFlow {
+enum MainFlow: Hashable {
     case home
+    case settings
 }

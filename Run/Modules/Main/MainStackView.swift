@@ -8,16 +8,26 @@
 import SwiftUI
 
 struct MainStackView: View {
-    @StateObject var coordinator: MainCoordinator
-    
+    @ObservedObject var coordinator: MainCoordinator
+
     var body: some View {
-        NavigationStack(path: $coordinator.navigation) {
-            HomeView(coordinator: coordinator)
-            //Destination
+        TabView(selection: $coordinator.flow) {
+            
+            NavigationStack(path: coordinator.paths(for: .home)) {
+                HomeView(coordinator: coordinator)
+            }
+            .tabItem {
+                Label("Inicio", systemImage: "house.fill")
+            }
+            .tag(MainFlow.home)
+
+            NavigationStack(path: coordinator.paths(for: .settings)) {
+                SettingsView(coordinator: coordinator)
+            }
+            .tabItem {
+                Label("Perfil", systemImage: "person.crop.circle.fill")
+            }
+            .tag(MainFlow.settings)
         }
     }
-}
-
-#Preview {
-    MainStackView(coordinator: MainCoordinator(coordinator: AppCoordinator()))
 }
